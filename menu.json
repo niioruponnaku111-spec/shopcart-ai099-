@@ -1,0 +1,214 @@
+{
+  "stores": [
+    {
+      "store": "Electronics",
+      "image": "",
+      "products": [
+        {"name": "Wireless Headphones", "price": 1500, "image": ""},
+        {"name": "USB-C Cable", "price": 350, "image": ""},
+        {"name": "Phone Stand", "price": 500, "image": ""},
+        {"name": "Power Bank", "price": 1200, "image": ""},
+        {"name": "Screen Protector", "price": 200, "image": ""},
+        {"name": "Phone Case", "price": 400, "image": ""},
+        {"name": "Bluetooth Speaker", "price": 2000, "image": ""},
+        {"name": "Smartwatch", "price": 3500, "image": ""},
+        {"name": "Tablet Stand", "price": 600, "image": ""},
+        {"name": "Wireless Charger", "price": 999, "image": ""},
+        {"name": "USB Hub", "price": 1299, "image": ""},
+        {"name": "Storage Flash Drive", "price": 599, "image": ""}
+      ]
+    },
+    {
+      "store": "Men's Fashion",
+      "image": "",
+      "products": [
+        {"name": "T-Shirt", "price": 800, "image": ""},
+        {"name": "Jeans", "price": 1500, "image": ""},
+        {"name": "Casual Shirt", "price": 1200, "image": ""},
+        {"name": "Sports Jersey", "price": 900, "image": ""},
+        {"name": "Polo Shirt", "price": 1100, "image": ""},
+        {"name": "Shorts", "price": 700, "image": ""},
+        {"name": "Formal Trousers", "price": 1800, "image": ""},
+        {"name": "Jacket", "price": 3500, "image": ""},
+        {"name": "Sweater", "price": 1400, "image": ""},
+        {"name": "Hoodie", "price": 1600, "image": ""},
+        {"name": "Chinos", "price": 1300, "image": ""}
+      ]
+    },
+    {
+      "store": "Women's Fashion",
+      "image": "",
+      "products": [
+        {"name": "Saree", "price": 2500, "image": ""},
+        {"name": "Kurta", "price": 1800, "image": ""},
+        {"name": "Dress", "price": 2000, "image": ""},
+        {"name": "Lehenga", "price": 3500, "image": ""},
+        {"name": "Salwar Kameez", "price": 2200, "image": ""},
+        {"name": "Gown", "price": 4500, "image": ""},
+        {"name": "Top", "price": 699, "image": ""},
+        {"name": "Skirt", "price": 1150, "image": ""},
+        {"name": "Jeggings", "price": 950, "image": ""}
+      ]
+    },
+    {
+      "store": "Home & Kitchen",
+      "image": "",
+      "products": [
+        {"name": "Kitchen Knife Set", "price": 1200, "image": ""},
+        {"name": "Bed Sheets", "price": 800, "image": ""},
+        {"name": "Coffee Maker", "price": 2500, "image": ""},
+        {"name": "LED Bulbs", "price": 450, "image": ""},
+        {"name": "Pillow Set", "price": 1500, "image": ""},
+        {"name": "Vacuum Cleaner", "price": 5500, "image": ""},
+        {"name": "Mixing Bowls", "price": 599, "image": ""},
+        {"name": "Dining Table", "price": 8500, "image": ""},
+        {"name": "Dinner Set", "price": 2200, "image": ""}
+      ]
+    },
+    {
+      "store": "Books & Media",
+      "image": "",
+      "products": [
+        {"name": "Fiction Novel", "price": 500, "image": ""},
+        {"name": "Self-Help Guide", "price": 450, "image": ""},
+        {"name": "Technical Book", "price": 800, "image": ""},
+        {"name": "Cooking Book", "price": 550, "image": ""},
+        {"name": "Business Strategy", "price": 650, "image": ""},
+        {"name": "Comic Series", "price": 300, "image": ""}
+      ]
+    },
+    {
+      "store": "Sports & Fitness",
+      "image": "",
+      "products": [
+        {"name": "Yoga Mat", "price": 800, "image": ""},
+        {"name": "Dumbbells Set", "price": 2500, "image": ""},
+        {"name": "Running Shoes", "price": 3500, "image": ""},
+        {"name": "Water Bottle", "price": 600, "image": ""},
+        {"name": "Resistance Bands", "price": 450, "image": ""},
+        {"name": "Skipping Rope", "price": 350, "image": ""},
+        {"name": "Gym Bag", "price": 1500, "image": ""},
+        {"name": "Fitness Tracker", "price": 2999, "image": ""}
+      ]
+    },
+    {
+      "store": "Beauty & Personal Care",
+      "image": "",
+      "products": [
+        {"name": "Face Wash", "price": 250, "image": ""},
+        {"name": "Moisturizer", "price": 450, "image": ""},
+        {"name": "Lipstick", "price": 350, "image": ""},
+        {"name": "Foundation", "price": 600, "image": ""},
+        {"name": "Shampoo", "price": 280, "image": ""},
+        {"name": "Conditioner", "price": 300, "image": ""},
+        {"name": "Body Lotion", "price": 350, "image": ""},
+        {"name": "Face Mask", "price": 300, "image": ""}
+      ]
+    },
+    {
+      "store": "Footwear",
+      "image": "",
+      "products": [
+        {"name": "Casual Sneakers", "price": 2000, "image": ""},
+        {"name": "Formal Shoes", "price": 3500, "image": ""},
+        {"name": "Sandals", "price": 600, "image": ""},
+        {"name": "Boots", "price": 4000, "image": ""},
+        {"name": "Flip Flops", "price": 300, "image": ""},
+        {"name": "Sports Cleats", "price": 2800, "image": ""},
+        {"name": "Loafers", "price": 2200, "image": ""}
+      ]
+    },
+    {
+      "store": "Accessories",
+      "image": "",
+      "products": [
+        {"name": "Wrist Watch", "price": 2500, "image": ""},
+        {"name": "Necklace", "price": 1200, "image": ""},
+        {"name": "Bracelet", "price": 800, "image": ""},
+        {"name": "Earrings", "price": 600, "image": ""},
+        {"name": "Sunglasses", "price": 1500, "image": ""},
+        {"name": "Scarf", "price": 750, "image": ""},
+        {"name": "Belt", "price": 650, "image": ""},
+        {"name": "Ring", "price": 2200, "image": ""}
+      ]
+    },
+    {
+      "store": "Grocery & Food",
+      "image": "",
+      "products": [
+        {"name": "Basmati Rice", "price": 450, "image": ""},
+        {"name": "Olive Oil", "price": 650, "image": ""},
+        {"name": "Honey Jar", "price": 350, "image": ""},
+        {"name": "Dark Chocolate", "price": 200, "image": ""},
+        {"name": "Pasta", "price": 180, "image": ""},
+        {"name": "Coffee Beans", "price": 550, "image": ""},
+        {"name": "Tea Leaves", "price": 300, "image": ""},
+        {"name": "Almond Butter", "price": 399, "image": ""}
+      ]
+    },
+    {
+      "store": "Furniture",
+      "image": "",
+      "products": [
+        {"name": "Office Chair", "price": 5000, "image": ""},
+        {"name": "Sofa Set", "price": 15000, "image": ""},
+        {"name": "Coffee Table", "price": 4500, "image": ""},
+        {"name": "Bed Frame", "price": 12000, "image": ""},
+        {"name": "Wall Shelf", "price": 1800, "image": ""},
+        {"name": "Bookshelf", "price": 3500, "image": ""},
+        {"name": "Desk Lamp", "price": 1200, "image": ""}
+      ]
+    },
+    {
+      "store": "Mobile & Gadgets",
+      "image": "",
+      "products": [
+        {"name": "Screen Protector", "price": 180, "image": ""},
+        {"name": "Phone Case", "price": 350, "image": ""},
+        {"name": "Fast Charger", "price": 1200, "image": ""},
+        {"name": "Cable Organizer", "price": 300, "image": ""},
+        {"name": "Phone Mount", "price": 450, "image": ""},
+        {"name": "Data Cable", "price": 400, "image": ""},
+        {"name": "Portable Speaker", "price": 1800, "image": ""},
+        {"name": "Phone Holder Stand", "price": 350, "image": ""}
+      ]
+    },
+    {
+      "store": "Toys & Games",
+      "image": "",
+      "products": [
+        {"name": "Building Blocks", "price": 1500, "image": ""},
+        {"name": "Board Game", "price": 650, "image": ""},
+        {"name": "Action Figure", "price": 450, "image": ""},
+        {"name": "Puzzle Game", "price": 400, "image": ""},
+        {"name": "Remote Control Car", "price": 2200, "image": ""},
+        {"name": "Rubik's Cube", "price": 250, "image": ""}
+      ]
+    },
+    {
+      "store": "Pet Supplies",
+      "image": "",
+      "products": [
+        {"name": "Dog Food", "price": 1200, "image": ""},
+        {"name": "Pet Toy", "price": 300, "image": ""},
+        {"name": "Cat Litter", "price": 450, "image": ""},
+        {"name": "Pet Bed", "price": 2000, "image": ""},
+        {"name": "Pet Collar", "price": 350, "image": ""},
+        {"name": "Leash", "price": 400, "image": ""}
+      ]
+    },
+    {
+      "store": "Stationery",
+      "image": "",
+      "products": [
+        {"name": "Notebook", "price": 150, "image": ""},
+        {"name": "Pen Set", "price": 200, "image": ""},
+        {"name": "Sketch Pad", "price": 400, "image": ""},
+        {"name": "Highlighter", "price": 150, "image": ""},
+        {"name": "Graph Paper", "price": 100, "image": ""},
+        {"name": "Marker Set", "price": 500, "image": ""}
+      ]
+    }
+  ]
+}
+

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — ShopHub</title>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #181c2b 0%, #101522 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #f8f6f0;
+    }
+
+    .login-container {
+      background: rgba(16, 21, 34, 0.98);
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 32px 0 rgba(212, 175, 55, 0.10), 0 2px 8px 0 rgba(16, 21, 34, 0.10);
+      width: 100%;
+      max-width: 450px;
+      border: 2px solid #d4af37;
+    }
+
+    .login-title {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #d4af37;
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(212, 175, 55, 0.10);
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: #bfa76a;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    .login-section {
+      display: none;
+    }
+
+    .login-section.active {
+      display: block;
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .login-form-group {
+      margin-bottom: 20px;
+    }
+
+    .login-form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #d4af37;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #bfa76a;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #f8f6f0;
+      color: #101522;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      font-family: inherit;
+    }
+
+    .login-input:focus {
+      outline: none;
+      border-color: #d4af37;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15);
+    }
+
+    .login-input::placeholder {
+      color: #bfa76a;
+      opacity: 0.9;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(120deg, #d4af37 0%, #bfa76a 100%);
+      color: #101522;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px 0 rgba(212, 175, 55, 0.10);
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(120deg, #bfa76a 0%, #d4af37 100%);
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.18);
+    }
+
+    .login-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .login-msg {
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 14px;
+      display: none;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .login-msg.error {
+      background: #f8d7da;
+      color: #721c24;
+      display: block;
+      border: 1px solid #f5c6cb;
+    }
+
+    .login-msg.success {
+      background: #d4edda;
+      color: #155724;
+      display: block;
+      border: 1px solid #c3e6cb;
+    }
+
+    .login-msg.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      display: block;
+      border: 1px solid #bee5eb;
+    }
+
+    .login-back-btn {
+      background: #f0f0f0;
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .login-back-btn:hover {
+      background: #e0e0e0;
+      box-shadow: none;
+    }
+
+    .login-timer {
+      text-align: center;
+      color: #666;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .login-timer.expiring {
+      color: #d9534f;
+      font-weight: bold;
+    }
+
+    .login-email-display {
+      background: #f9f9f9;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      text-align: center;
+      border: 1px solid #e0e0e0;
+    }
+
+    .login-email-display p {
+      margin: 5px 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    .login-email-display strong {
+      color: #667eea;
+      font-size: 15px;
+      display: block;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 600px) {
+      .login-container {
+        padding: 25px 15px;
+      }
+
+      .login-title {
+        font-size: 24px;
+      }
+
+      .login-input, .login-btn {
+        font-size: 13px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <!-- Section 1: Phone only (request OTP) -->
+    <div class="login-section active" id="credentialsSection">
+      <div class="login-title">🔐 ShopHub Login</div>
+      <p class="login-subtitle">Enter your phone number and username to sign in</p>
+      <div id="credentialsMsg" class="login-msg"></div>
+
+      <div class="login-form-group">
+        <label for="loginPhone">Phone Number</label>
+        <input id="loginPhone" class="login-input" type="tel" placeholder="+1234567890" required>
+      </div>
+
+        <div class="login-form-group">
+          <label for="loginUsername">Username</label>
+          <input id="loginUsername" class="login-input" type="text" placeholder="Your username (optional)">
+        </div>
+
+      <button class="login-btn" onclick="proceedToOTP()">Sign in</button>
+      <p style="text-align: center; font-size: 12px; color: #999; margin-top: 15px;">
+        Sign in with your phone number and optional username to continue
+      </p>
+    </div>
+
+    <!-- OTP removed: direct sign-in -->
+  </div>
+
+  <script>
+    window.onload = function() {
+      checkIfAlreadyLoggedIn();
+    };
+
+    let currentPhone = '';
+    let currentUsername = '';
+    let pollIntervalId = null;
+
+    // Check if user is already logged in
+    function checkIfAlreadyLoggedIn() {
+      const loggedInUser = localStorage.getItem('shopHubLoggedIn');
+      if (loggedInUser) {
+        // Already logged in, redirect to home
+        window.location.href = 'index.html';
+      }
+    }
+
+    function showSection(sectionId) {
+      document.querySelectorAll('.login-section').forEach(section => {
+        section.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+    }
+
+    function showMessage(elementId, message, type) {
+      const msgElement = document.getElementById(elementId);
+      msgElement.innerHTML = message;
+      msgElement.className = 'login-msg ' + type;
+    }
+
+    function proceedToOTP() {
+      const phone = document.getElementById('loginPhone').value.trim();
+      const username = document.getElementById('loginUsername').value.trim();
+      showMessage('credentialsMsg', '', '');
+      if (!phone) { showMessage('credentialsMsg', 'Please enter your phone number', 'error'); return; }
+      const sanitized = phone.replace(/\s+/g, '');
+      currentPhone = sanitized;
+      currentUsername = username;
+      // Direct sign-in (OTP removed)
+      showMessage('credentialsMsg', 'Signing in...', 'info');
+      setTimeout(() => { completeLogin(); }, 300);
+    }
+
+    // sendOTP removed — login is direct now
+
+    // verifySMS removed — OTP flow disabled
+
+    function completeLogin() {
+      // Mark user as logged in
+      localStorage.setItem('shopHubLoggedIn', JSON.stringify({
+        phone: currentPhone,
+        username: currentUsername || null,
+        loginTime: new Date().toLocaleString(),
+        role: 'customer'
+      }));
+
+      showMessage('credentialsMsg', 'Login successful! Redirecting to ShopHub...', 'success');
+
+      // Clear sensitive data
+      if (pollIntervalId) { clearInterval(pollIntervalId); pollIntervalId = null; }
+      document.getElementById('loginPhone').value = '';
+
+      // Redirect to home page
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1500);
+    }
+
+    function backToCredentials() {
+      if (pollIntervalId) { clearInterval(pollIntervalId); pollIntervalId = null; }
+      currentPhone = '';
+      currentUsername = '';
+      const usernameEl = document.getElementById('loginUsername');
+      if (usernameEl) usernameEl.value = '';
+      document.getElementById('loginPhone').value = '';
+      showMessage('credentialsMsg', '', '');
+      showSection('credentialsSection');
+    }
+
+    // Timer removed — SMS codes expire after 10 minutes server-side
+
+    // Allow Enter key to submit
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('loginPhone').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') proceedToOTP();
+      });
+      document.getElementById('loginUsername').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') proceedToOTP();
+      });
+      // OTP removed — no code input
+    });
+  </script>
+</body>
+</html>
+

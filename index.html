@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Welcome — ShopHub</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Intro page styles */
+    :root{
+      --accent: #d4af37;
+      --lux-bg1: #181c2b;
+      --lux-bg2: #101522;
+      --lux-gold: #d4af37;
+      --lux-gold-muted: #bfa76a;
+      --lux-offwhite: #f8f6f0;
+    }
+    html,body{height:100%;margin:0;padding:0}
+    body{font-family:Inter,Helvetica,Arial, sans-serif;background:linear-gradient(120deg, var(--lux-bg1) 0%, var(--lux-bg2) 60%, var(--lux-bg1) 100%);color:var(--lux-offwhite);overflow-y:auto}
+    .intro-hero{position:relative;height:110vh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(120deg, var(--lux-bg1) 0%, var(--lux-bg2) 60%, var(--lux-bg1) 100%);box-shadow:0 0 80px 0 var(--lux-bg2) inset}
+    #introVideo{
+      width:100%;
+      max-width:500px;
+      height:auto;
+      border-radius:16px;
+      margin-bottom:30px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.3);
+      animation:slideInDown 1s ease-out;
+      background: #101522;
+      padding: 8px;
+      z-index: 3;
+      display: block;
+    }
+      .intro-title, .intro-sub {background: linear-gradient(90deg, var(--lux-gold) 0%, var(--lux-offwhite) 50%, var(--lux-gold-muted) 100%);-webkit-background-clip: text;background-clip: text;color: transparent;text-shadow: 0 2px 16px var(--lux-gold), 0 1px 0 var(--lux-offwhite);}
+      .intro-title span {filter: drop-shadow(0 0 8px var(--lux-gold));}
+      .intro-title {font-size:54px;letter-spacing:1px;animation:glowText 2s infinite alternate;}
+      @keyframes glowText {from {text-shadow:0 2px 16px var(--lux-gold),0 1px 0 var(--lux-offwhite);} to {text-shadow:0 0 32px var(--lux-gold-muted),0 1px 0 var(--lux-offwhite);}}
+    /* Animated background shapes */
+    .bg-shape{position:absolute;border-radius:50%;opacity:0.1;animation:float 6s infinite;z-index:0}
+    .shape-1{width:220px;height:220px;background:radial-gradient(circle,var(--lux-gold) 60%,transparent 100%);top:10%;left:10%;animation:float 8s infinite}
+    .shape-2{width:320px;height:320px;background:radial-gradient(circle,var(--lux-bg2) 60%,transparent 100%);bottom:10%;right:10%;animation:float 10s infinite 1s}
+    .shape-3{width:170px;height:170px;background:radial-gradient(circle,var(--lux-gold-muted) 60%,transparent 100%);top:50%;left:20%;animation:float 7s infinite 2s}
+    .intro-overlay{position:relative;z-index:2;text-align:center;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .intro-title{font-size:48px;margin:0 0 8px 0;letter-spacing:0.6px;animation:fadeInUp .9s both;text-shadow:0 4px 20px rgba(0,0,0,0.3)}
+    .intro-title span{display:inline-block;animation:bounce 1.2s ease-in-out;animation-delay:calc(var(--char-index, 0) * 0.1s)}
+    .intro-sub{font-size:18px;margin:0 0 18px 0;opacity:0.9;animation:fadeInUp 1.1s both;animation-delay:.1s}
+    .intro-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1.3s both;animation-delay:.2s}
+    .btn-primary{background:var(--accent);border:none;color:#fff;padding:12px 18px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:500;transition:all .3s;position:relative;overflow:hidden}
+    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(255,106,0,0.4)}
+    .btn-primary::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,0.2);transition:.3s;z-index:-1}
+    .btn-primary:hover::before{left:100%}
+    .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.2);color:#fff;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:14px;transition:all .3s}
+    .btn-secondary:hover{border-color:rgba(255,255,255,0.6);transform:translateY(-3px)}
+    #scrollHint{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;color:rgba(255,255,255,0.9);font-size:13px;z-index:5;animation:pulse 1.6s infinite}
+    .scroll-arrow{display:inline-block;animation:slideDown 1.2s infinite}
+    .intro-body{height:200vh;background:#000}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes float{0%,100%{transform:translateY(0px) rotate(0deg)}50%{transform:translateY(-20px) rotate(3deg)}}
+    @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+    @keyframes slideDown{0%{transform:translateY(-8px);opacity:0}50%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+    @keyframes slideInDown{from{transform:translateY(-30px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .fade-out{animation:fadeOut .6s forwards}
+    @keyframes fadeOut{to{opacity:0;transform:translateY(-8px)}}
+    /* Particle animation */
+    .particle{position:absolute;pointer-events:none;opacity:0.6;z-index:1}
+    .particle-dot{width:6px;height:6px;background:#fff;border-radius:50%;animation:particleFloat 8s infinite}
+    .particle-dot{background:linear-gradient(135deg,#b0c4db,#eaf6ff);box-shadow:0 0 12px #b0c4db;}
+    @keyframes particleFloat{0%{transform:translate(0,0);opacity:0}10%{opacity:0.8}90%{opacity:0.8}100%{transform:translate(var(--tx), var(--ty));opacity:0}}
+    /* Scroll section animations */
+    .scroll-section{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;opacity:0;animation:fadeInScroll 1.2s ease-out forwards;background:linear-gradient(120deg, var(--lux-bg1) 0%, var(--lux-bg2) 60%, var(--lux-bg1) 100%);border-bottom:1px solid rgba(212,175,55,0.08)}
+    .scroll-item{text-align:center;margin:40px 0}
+    .scroll-item img{max-width:300px;width:100%;height:auto;border-radius:12px;box-shadow:0 12px 40px rgba(212,175,55,0.18);animation:scaleInImage .8s ease-out;transition:transform .3s}
+    .scroll-item img:hover{transform:scale(1.05)}
+    .scroll-item h3{font-size:24px;margin:16px 0 8px;font-weight:700;background:linear-gradient(90deg,var(--lux-gold),var(--lux-offwhite),var(--lux-gold-muted));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 2px 16px var(--lux-gold),0 1px 0 var(--lux-offwhite);animation:glowText 2s infinite alternate;}
+    .scroll-item p{font-size:14px;opacity:0.9;max-width:400px;margin:0 auto;background:linear-gradient(90deg,var(--lux-gold),var(--lux-offwhite),var(--lux-gold-muted));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 1px 8px var(--lux-gold);}
+    .scroll-icon{font-size:48px;margin:20px 0;animation:bounce 1.2s ease-in-out infinite;display:inline-block;filter:drop-shadow(0 0 12px var(--lux-gold));}
+    @keyframes fadeInScroll{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes scaleInImage{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+  </style>
+</head>
+<body>
+  <main id="introRoot">
+    <section class="intro-hero" id="introHero">
+      <div class="bg-shape shape-1"></div>
+      <div class="bg-shape shape-2"></div>
+      <div class="bg-shape shape-3"></div>
+      <div id="particleContainer"></div>
+      <div class="intro-overlay">
+        <video id="introVideo" autoplay muted playsinline loop>
+          <source src="logo intro1.mp4" type="video/mp4">
+        </video>
+        <h1 class="intro-title">
+          <span style="--char-index:0">W</span><span style="--char-index:1">e</span><span style="--char-index:2">l</span><span style="--char-index:3">c</span><span style="--char-index:4">o</span><span style="--char-index:5">m</span><span style="--char-index:6">e</span>
+        </h1>
+        <p class="intro-sub">to ShopHub</p>
+        <p class="intro-sub" style="font-size:14px;opacity:0.8;animation:fadeInUp 1.1s both;animation-delay:.2s">Curated products · Great deals · Fast delivery</p>
+        <div class="intro-actions">
+          <a href="login.html" class="btn-primary" style="min-width:110px;text-align:center;">Login</a>
+          <a href="signin.html" class="btn-secondary" style="min-width:110px;text-align:center;font-weight:600;">Sign Up</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll sections with animated images -->
+    <section class="intro-body" id="introBody">
+      <div class="scroll-section">
+        <div class="scroll-item">
+          <div class="scroll-icon">🛍️</div>
+          <h3>Premium Selection</h3>
+          <p>Browse our curated collection of high-quality products</p>
+        </div>
+      </div>
+
+      <div class="scroll-section" style="animation-delay:0.2s">
+        <div class="scroll-item">
+          <div class="scroll-icon">⚡</div>
+          <h3>Lightning Fast Delivery</h3>
+          <p>Get your orders delivered quickly to your doorstep</p>
+        </div>
+      </div>
+
+      <div class="scroll-section" style="animation-delay:0.4s">
+        <div class="scroll-item">
+          <div class="scroll-icon">💝</div>
+          <h3>Great Deals & Offers</h3>
+          <p>Enjoy exclusive discounts and seasonal promotions</p>
+        </div>
+      </div>
+
+      <div class="scroll-section" style="animation-delay:0.6s">
+        <div class="scroll-item">
+          <div class="scroll-icon">🎯</div>
+          <h3>Start Shopping Now</h3>
+          <p>Explore thousands of products across all categories</p>
+          <button id="scrollEnterBtn" class="btn-primary" style="margin-top:20px;padding:14px 28px;font-size:16px">Enter Store</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="scrollHint"><span class="scroll-arrow">↓</span> Scroll to continue <span class="scroll-arrow">↓</span></div>
+
+  <script>
+    // Create floating particles on page load
+    function createParticles() {
+      const container = document.getElementById('particleContainer');
+      if (!container) return;
+      
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const dot = document.createElement('div');
+        dot.className = 'particle-dot';
+        
+        const startX = Math.random() * window.innerWidth;
+        const startY = Math.random() * window.innerHeight;
+        const tx = (Math.random() - 0.5) * 200 - 100;
+        const ty = (Math.random() - 0.5) * 200 - 150;
+        const delay = Math.random() * 3;
+        
+        particle.style.left = startX + 'px';
+        particle.style.top = startY + 'px';
+        particle.style.setProperty('--tx', tx + 'px');
+        particle.style.setProperty('--ty', ty + 'px');
+        dot.style.animationDelay = delay + 's';
+        
+        particle.appendChild(dot);
+        container.appendChild(particle);
+      }
+    }
+
+    // Initialize particles on load
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', createParticles);
+    } else {
+      createParticles();
+    }
+
+    let navigated = false;
+    function goHome() {
+      if (navigated) return;
+      navigated = true;
+      const root = document.getElementById('introRoot');
+      root.classList.add('fade-out');
+      setTimeout(() => { window.location.href = 'home.html'; }, 600);
+    }
+
+    function onScroll() {
+      if (navigated) return;
+      const scrolled = window.scrollY + window.innerHeight;
+      const height = document.body.scrollHeight;
+      if (scrolled >= height - 40) {
+        goHome();
+      }
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+
+    document.getElementById('enterBtn')?.addEventListener('click', goHome);
+    document.getElementById('skipBtn')?.addEventListener('click', goHome);
+    document.getElementById('scrollEnterBtn')?.addEventListener('click', goHome);
+
+    // Parallax scroll effect for scroll items
+    window.addEventListener('scroll', () => {
+      const scrollItems = document.querySelectorAll('.scroll-item');
+      scrollItems.forEach(item => {
+        const rect = item.getBoundingClientRect();
+        const visibility = rect.top / window.innerHeight;
+        if (visibility < 1 && visibility > -0.5) {
+          item.style.transform = `translateY(${visibility * 20}px)`;
+        }
+      });
+    }, {passive:true});
+  </script>
+</body>
+</html>
